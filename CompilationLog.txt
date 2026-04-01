@@ -1,0 +1,101 @@
+
+!========================*- CP3d -*========================!
+!                                                          !
+!          CP3d:    Channel-Particle 3d                    !
+!          Version: 1.0                                    !
+!          Author:  Zheng Gong                             !
+!          E-mail:  gongzheng_justin@outlook.com           !
+!                                                          !
+!====================*- Fortran 95/03 -*===================!
+
+  Source  Path:   ./src
+  Current Path:   /home/hhq/rough
+  Compiling Time: 2025-09-12 13:08:26
+
+  Which EXE do you want to compile? 
+     1: dem       
+     2: channel2nd
+     3: channel4th
+     4: channelLPT
+     5: channelDEM
+     6: channelACM
+     7: channelATP
+  Please type a EXE index(1, 2, 3, 4, 5, 6 or 7): 6
+  channelACM  will be compiled
+
+  Which compiler do you use? 
+     1: Intel MPI (mpiifort)
+     2: gcc MPI   (mpif90). Default
+  Please type a compiler index (1 or 2): 2
+  gcc_MPI  will be used
+
+  Do you want to recompile ThirdParty? 
+     0: No need, use the old ThirdParty compilation. Default
+     1: Yes, recompile ThirdParty (Recommended for first use)
+  Please type a choice (0 or 1): 0
+  Choose to use the old ThirdParty compilation
+
+  Do you want to delete temporary compiling files? 
+     0: No, save them. 
+     1: Yes,delete them. Default
+  Please type a choice (0 or 1): 1
+  Choose to DELETE temporary compiling files
+
+!==================*- Compiling begins -*=================!
+
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCompiled_With_MPI -DVectorOperator -DSAVE_SINGLE -c Common/m_Decomp2d.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCompiled_With_MPI -DVectorOperator -DSAVE_SINGLE -c Common/m_TypeDef.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCompiled_With_MPI -DVectorOperator -DSAVE_SINGLE -c Common/m_Timer.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCompiled_With_MPI -DVectorOperator -DSAVE_SINGLE -c Common/m_LogInfo.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_Parameters.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_Variables.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_MeshAndMetries.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_BC_and_Halo.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_Tools.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_TScheme.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_FlowType_Channel.f90
+CFD_2nd/m_FlowType_Channel.f90:142:56:
+
+  142 |     call random_seed(put = iTV(7)*iTV(8)+[(jc,jc=1,ic)])
+      |                                                        ^
+Warning: array subscript offset.376_178 is outside array bounds of ‘integer(kind=4)[0]’ [-Warray-bounds]
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_FlowType_TGVortex.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_FlowType_AddedNew.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_FlowCase.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_Poisson.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_IOAndVisu.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_DumpPlane.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -I./ThirdParty/ -I./Common/ -DCFDACM   -c CFD_2nd/m_ChannelSystem.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Parameters.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Decomp_2d.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_EqualSphere.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Property.f90
+DEM/Prtcl_Property.f90:138:53:
+
+  138 |     call random_seed(put = iTV(7)*iTV(8)+[(j,j=1,i)])
+      |                                                     ^
+Warning: array subscript offset.108_442 is outside array bounds of ‘integer(kind=4)[0]’ [-Warray-bounds]
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Geometry.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Variables.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_CL_and_CF.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_ContactSearchPW.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/ACM_Integration.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Comm.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_IOAndVisu.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_NBS_Munjiza.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_Hrchl_Munjiza.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_ContactSearch.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/Prtcl_DumpPrtcl.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -DCFDACM   -c DEM/ACM_System.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_BC_and_Halo.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_IBM.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_IBM_implicit.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_Statistics.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_System.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize  -c CFDACM/ca_main.f90
+mpif90 -cpp -O3 -Warray-bounds -fbacktrace -g -ffree-line-length-none -mcmodel=large -funroll-loops -floop-optimize -o channelACM ./Common/m_Decomp2d.o ./Common/m_TypeDef.o ./Common/m_Timer.o ./Common/m_LogInfo.o ./CFD_2nd/m_Parameters.o ./CFD_2nd/m_Variables.o ./CFD_2nd/m_MeshAndMetries.o ./CFD_2nd/m_BC_and_Halo.o ./CFD_2nd/m_Tools.o ./CFD_2nd/m_TScheme.o ./CFD_2nd/m_FlowType_Channel.o ./CFD_2nd/m_FlowType_TGVortex.o ./CFD_2nd/m_FlowType_AddedNew.o ./CFD_2nd/m_FlowCase.o ./CFD_2nd/m_Poisson.o ./CFD_2nd/m_IOAndVisu.o ./CFD_2nd/m_DumpPlane.o ./CFD_2nd/m_ChannelSystem.o ./DEM/Prtcl_Parameters.o ./DEM/Prtcl_Decomp_2d.o ./DEM/Prtcl_EqualSphere.o ./DEM/Prtcl_Property.o ./DEM/Prtcl_Geometry.o ./DEM/Prtcl_Variables.o ./DEM/Prtcl_CL_and_CF.o ./DEM/Prtcl_ContactSearchPW.o ./DEM/ACM_Integration.o ./DEM/Prtcl_Comm.o ./DEM/Prtcl_IOAndVisu.o ./DEM/Prtcl_NBS_Munjiza.o ./DEM/Prtcl_Hrchl_Munjiza.o ./DEM/Prtcl_ContactSearch.o ./DEM/Prtcl_DumpPrtcl.o ./DEM/ACM_System.o ./CFDACM/ca_BC_and_Halo.o ./CFDACM/ca_IBM.o ./CFDACM/ca_IBM_implicit.o ./CFDACM/ca_Statistics.o ./CFDACM/ca_System.o ./CFDACM/ca_main.o -L./ThirdParty/fftw/ -lfftw3 -lm
+
+channelACM has been compiled normally. Enjoy it !!!
+
+!===================*- Compiling ends -*==================!
+
